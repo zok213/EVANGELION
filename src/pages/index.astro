@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const asset = (name: string) => `${base}/assets/${name}`;
+---
+
+<Layout title="EVANGELION — 超•現實">
+  <main class="eva-page">
+    <section class="hero">
+      <img src={asset('1.jpg')} alt="Neon Genesis Evangelion key visual" />
+    </section>
+
+    <section class="container">
+      <p class="copy lead">
+        <span class="eva-red">EVANGELION</span> is an anime that defined my childhood.
+        To commemorate its final theatrical release, I put together this short visual
+        tribute bridging the animated world and reality.
+      </p>
+      <h1 class="title-cn">《 EVANGELION 超•現實 》</h1>
+      <span class="marker" aria-hidden="true">▼</span>
+    </section>
+
+    <section class="film-wrap">
+      <video class="film" autoplay muted loop playsinline controls preload="metadata">
+        <source src={asset('eva-film.mp4')} type="video/mp4" />
+      </video>
+    </section>
+
+    <section class="container">
+      <p class="copy">
+        <strong>IT CAN(NOT) BE TRUE</strong> — pronounced <em>"true"</em>. It carries two
+        meanings: a dream coming true, and reality itself. The goal of this tribute is to
+        translate the Evangelion aesthetic from animation into a grounded, cinematic form.
+      </p>
+      <blockquote class="quote">
+        夢——それは現実の続き；現実——それは夢の終わり
+        <small>Dream is the continuation of reality, reality is the end of dream.</small>
+      </blockquote>
+      <span class="marker" aria-hidden="true">▼</span>
+    </section>
+
+    <section class="grid-wrap">
+      <div class="grid-2">
+        <figure class="media-card"><img src={asset('3.gif')} alt="Sequence 1" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('4.gif')} alt="Sequence 2" loading="lazy" /></figure>
+      </div>
+      <div class="grid-3">
+        <figure class="media-card"><img src={asset('5.gif')} alt="Sequence 3" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('6.gif')} alt="Sequence 4" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('7.gif')} alt="Sequence 5" loading="lazy" /></figure>
+      </div>
+      <div class="grid-2">
+        <figure class="media-card"><img src={asset('8.gif')} alt="Sequence 6" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('9.gif')} alt="Sequence 7" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="container">
+      <p class="copy">
+        When this project began, masks kept us separated like an AT Field. Yet we still
+        connected through our eyes and gave each other strength through those quiet moments.
+      </p>
+      <blockquote class="quote">
+        あなたは死なないわ…、私が守るもの
+        <small>You will not die, I will protect you.</small>
+      </blockquote>
+      <span class="marker" aria-hidden="true">▼</span>
+      <div class="feature-frame">
+        <img src={asset('10.gif')} alt="Rei Ayanami visual" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="title-cn">EVA-01 初 號 機</h2>
+      <p class="copy">
+        EVA-01 Test Type embodies both organic life and industrial machinery — bringing its
+        immense scale, launch sequence, and city outbreak into cinematic motion was the
+        heart of this tribute.
+      </p>
+      <span class="marker" aria-hidden="true">▼</span>
+    </section>
+
+    <section class="grid-wrap">
+      <div class="grid-2">
+        <figure class="media-card"><img src={asset('11.gif')} alt="EVA-01 launch 1" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('12.gif')} alt="EVA-01 launch 2" loading="lazy" /></figure>
+      </div>
+      <div class="grid-3">
+        <figure class="media-card"><img src={asset('13.gif')} alt="EVA-01 launch 3" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('14.gif')} alt="EVA-01 launch 4" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('15.gif')} alt="EVA-01 launch 5" loading="lazy" /></figure>
+      </div>
+      <p class="caption">Launch part in the base</p>
+      <figure class="media-card">
+        <img src={asset('16.gif')} alt="EVA-01 launch sequence" loading="lazy" />
+      </figure>
+      <div class="grid-2">
+        <figure class="media-card"><img src={asset('17.gif')} alt="City outbreak 1" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('18.gif')} alt="City outbreak 2" loading="lazy" /></figure>
+      </div>
+      <p class="caption">Outbreak in the City</p>
+    </section>
+
+    <section class="finale">
+      <figure class="feature-frame">
+        <img src={asset('19.png')} alt="The End of Evangelion final frame" loading="lazy" />
+      </figure>
+      <h2 class="finale-title">THE END OF EVANGELION</h2>
+    </section>
+
+    <footer class="footer">
+      Built with <a href="https://astro.build">Astro</a> · Maintained by
+      <a href="https://github.com/zok213">zok213</a>
+    </footer>
+  </main>
+</Layout>
