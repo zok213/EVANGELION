@@ -8,7 +8,7 @@ const asset = (name: string) => `${base}/assets/${name}`;
 <Layout title="EVANGELION — 超•現實">
   <main class="eva-page">
     <section class="hero">
-      <img src={asset('1.jpg')} alt="Neon Genesis Evangelion key visual" />
+      <img src={asset('1.jpg')} alt="Neon Genesis Evangelion key visual" fetchpriority="high" decoding="async" />
     </section>
 
     <section class="container">
@@ -22,9 +22,21 @@ const asset = (name: string) => `${base}/assets/${name}`;
     </section>
 
     <section class="film-wrap">
-      <video class="film" autoplay muted loop playsinline controls preload="metadata">
+      <video
+        id="eva-film"
+        class="film"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster={asset('1.jpg')}
+      >
         <source src={asset('eva-film.mp4')} type="video/mp4" />
       </video>
+      <button id="sound-toggle" class="sound-btn" type="button" aria-label="Toggle audio">
+        SOUND OFF · TAP
+      </button>
     </section>
 
     <section class="container">
@@ -42,17 +54,17 @@ const asset = (name: string) => `${base}/assets/${name}`;
 
     <section class="grid-wrap">
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('3.gif')} alt="Sequence 1" loading="lazy" /></figure>
-        <figure class="media-card"><img src={asset('4.gif')} alt="Sequence 2" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('3.gif')} alt="Sequence 1" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('4.gif')} alt="Sequence 2" loading="lazy" decoding="async" /></figure>
       </div>
       <div class="grid-3">
-        <figure class="media-card"><img src={asset('5.gif')} alt="Sequence 3" loading="lazy" /></figure>
-        <figure class="media-card"><img src={asset('6.gif')} alt="Sequence 4" loading="lazy" /></figure>
-        <figure class="media-card"><img src={asset('7.gif')} alt="Sequence 5" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('5.gif')} alt="Sequence 3" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('6.gif')} alt="Sequence 4" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('7.gif')} alt="Sequence 5" loading="lazy" decoding="async" /></figure>
       </div>
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('8.gif')} alt="Sequence 6" loading="lazy" /></figure>
-        <figure class="media-card"><img src={asset('9.gif')} alt="Sequence 7" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('8.gif')} alt="Sequence 6" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('9.gif')} alt="Sequence 7" loading="lazy" decoding="async" /></figure>
       </div>
     </section>
 
@@ -67,7 +79,7 @@ const asset = (name: string) => `${base}/assets/${name}`;
       </blockquote>
       <span class="marker" aria-hidden="true">▼</span>
       <div class="feature-frame">
-        <img src={asset('10.gif')} alt="Rei Ayanami visual" loading="lazy" />
+        <img src={asset('10.gif')} alt="Rei Ayanami visual" loading="lazy" decoding="async" />
       </div>
     </section>
 
@@ -83,35 +95,148 @@ const asset = (name: string) => `${base}/assets/${name}`;
 
     <section class="grid-wrap">
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('11.gif')} alt="EVA-01 launch 1" loading="lazy" /></figure>
-        <figure class="media-card"><img src={asset('12.gif')} alt="EVA-01 launch 2" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('11.gif')} alt="EVA-01 launch 1" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('12.gif')} alt="EVA-01 launch 2" loading="lazy" decoding="async" /></figure>
       </div>
       <div class="grid-3">
-        <figure class="media-card"><img src={asset('13.gif')} alt="EVA-01 launch 3" loading="lazy" /></figure>
-        <figure class="media-card"><img src={asset('14.gif')} alt="EVA-01 launch 4" loading="lazy" /></figure>
-        <figure class="media-card"><img src={asset('15.gif')} alt="EVA-01 launch 5" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('13.gif')} alt="EVA-01 launch 3" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('14.gif')} alt="EVA-01 launch 4" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('15.gif')} alt="EVA-01 launch 5" loading="lazy" decoding="async" /></figure>
       </div>
       <p class="caption">Launch part in the base</p>
       <figure class="media-card">
-        <img src={asset('16.gif')} alt="EVA-01 launch sequence" loading="lazy" />
+        <img src={asset('16.gif')} alt="EVA-01 launch sequence" loading="lazy" decoding="async" />
       </figure>
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('17.gif')} alt="City outbreak 1" loading="lazy" /></figure>
-        <figure class="media-card"><img src={asset('18.gif')} alt="City outbreak 2" loading="lazy" /></figure>
+        <figure class="media-card"><img src={asset('17.gif')} alt="City outbreak 1" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('18.gif')} alt="City outbreak 2" loading="lazy" decoding="async" /></figure>
       </div>
       <p class="caption">Outbreak in the City</p>
     </section>
 
     <section class="finale">
       <figure class="feature-frame">
-        <img src={asset('19.png')} alt="The End of Evangelion final frame" loading="lazy" />
+        <img src={asset('19.png')} alt="The End of Evangelion final frame" loading="lazy" decoding="async" />
       </figure>
       <h2 class="finale-title">THE END OF EVANGELION</h2>
     </section>
-
-    <footer class="footer">
-      Built with <a href="https://astro.build">Astro</a> · Maintained by
-      <a href="https://github.com/zok213">zok213</a>
-    </footer>
   </main>
+
+  <style>
+    .film-wrap {
+      position: relative;
+      background: #000;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+    }
+    .film {
+      display: block;
+      width: 100%;
+      cursor: pointer;
+    }
+    .sound-btn {
+      position: absolute;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 5;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #f5f5f5;
+      background: rgba(10, 10, 12, 0.68);
+      border: 1px solid rgba(220, 38, 38, 0.65);
+      border-radius: 2px;
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
+    }
+    .sound-btn:hover {
+      background: rgba(185, 28, 28, 0.85);
+      border-color: #f87171;
+    }
+    .sound-btn.is-on {
+      border-color: rgba(255, 255, 255, 0.4);
+      opacity: 0.65;
+    }
+    .sound-btn.is-on:hover {
+      opacity: 1;
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const video = document.getElementById('eva-film');
+      const btn = document.getElementById('sound-toggle');
+      if (!video || !btn) return;
+
+      const TARGET_VOL = 0.85;
+      const syncLabel = () => {
+        const on = !video.muted && video.volume > 0;
+        btn.textContent = on ? 'SOUND ON' : 'SOUND OFF · TAP';
+        btn.classList.toggle('is-on', on);
+      };
+
+      const fadeInAudio = () => {
+        video.muted = false;
+        video.volume = 0;
+        const step = () => {
+          if (video.muted) return;
+          video.volume = Math.min(TARGET_VOL, video.volume + 0.05);
+          if (video.volume < TARGET_VOL) {
+            setTimeout(step, 35);
+          }
+          syncLabel();
+        };
+        step();
+      };
+
+      const tryPlay = () => {
+        video.muted = false;
+        video.volume = TARGET_VOL;
+        video.play().then(syncLabel).catch(() => {
+          video.muted = true;
+          video.play().catch(() => {});
+          syncLabel();
+        });
+      };
+
+      // Start immediately & keep playing when visible
+      tryPlay();
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting) && video.paused) {
+              video.play().catch(() => {});
+            }
+          },
+          { threshold: 0.15 }
+        ).observe(video);
+      }
+
+      // Smoothly unmute on first user interaction if browser blocked autoplay-with-sound
+      const unlockAudio = () => {
+        if (video.muted) {
+          fadeInAudio();
+          video.play().catch(() => {});
+        }
+        window.removeEventListener('pointerdown', unlockAudio);
+        window.removeEventListener('keydown', unlockAudio);
+      };
+      window.addEventListener('pointerdown', unlockAudio, { once: true });
+      window.addEventListener('keydown', unlockAudio, { once: true });
+
+      const toggleSound = (e) => {
+        e.stopPropagation();
+        if (video.muted) {
+          fadeInAudio();
+          video.play().catch(() => {});
+        } else {
+          video.muted = true;
+          syncLabel();
+        }
+      };
+      btn.addEventListener('click', toggleSound);
+      video.addEventListener('click', toggleSound);
+    })();
+  </script>
 </Layout>
