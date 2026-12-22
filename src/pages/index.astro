@@ -21,7 +21,7 @@ const asset = (name: string) => `${base}/assets/${name}`;
       <div class="loader-tag">NERV // SYNCHRONIZATION</div>
       <div class="loader-title">《 EVANGELION 超•現實 》</div>
       <div class="loader-bar"><div id="loader-fill" class="loader-fill"></div></div>
-      <div id="loader-pct" class="loader-pct">SYNCING ASSETS 00/00 · 000%</div>
+      <div id="loader-pct" class="loader-pct">INITIALIZING · 000%</div>
     </div>
   </div>
 
@@ -55,7 +55,7 @@ const asset = (name: string) => `${base}/assets/${name}`;
           muted
           loop
           playsinline
-          preload="auto"
+          preload="metadata"
           poster={asset('1.jpg')}
         >
           <source src={asset('eva-film.mp4')} type="video/mp4" />
@@ -78,17 +78,17 @@ const asset = (name: string) => `${base}/assets/${name}`;
 
     <section class="grid-wrap">
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('3.gif')} alt="Sequence 1" loading="eager" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('4.gif')} alt="Sequence 2" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('3.gif')} alt="Sequence 1" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('4.gif')} alt="Sequence 2" loading="lazy" decoding="async" /></figure>
       </div>
       <div class="grid-3">
-        <figure class="media-card"><img src={asset('5.gif')} alt="Sequence 3" loading="eager" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('6.gif')} alt="Sequence 4" loading="eager" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('7.gif')} alt="Sequence 5" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('5.gif')} alt="Sequence 3" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('6.gif')} alt="Sequence 4" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('7.gif')} alt="Sequence 5" loading="lazy" decoding="async" /></figure>
       </div>
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('8.gif')} alt="Sequence 6" loading="eager" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('9.gif')} alt="Sequence 7" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('8.gif')} alt="Sequence 6" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('9.gif')} alt="Sequence 7" loading="lazy" decoding="async" /></figure>
       </div>
     </section>
 
@@ -103,7 +103,7 @@ const asset = (name: string) => `${base}/assets/${name}`;
       </blockquote>
       <span class="marker" aria-hidden="true">▼</span>
       <div class="feature-frame">
-        <img src={asset('10.gif')} alt="Rei Ayanami visual" loading="eager" decoding="async" />
+        <img src={asset('10.gif')} alt="Rei Ayanami visual" loading="lazy" decoding="async" />
       </div>
     </section>
 
@@ -119,28 +119,28 @@ const asset = (name: string) => `${base}/assets/${name}`;
 
     <section class="grid-wrap">
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('11.gif')} alt="EVA-01 launch 1" loading="eager" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('12.gif')} alt="EVA-01 launch 2" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('11.gif')} alt="EVA-01 launch 1" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('12.gif')} alt="EVA-01 launch 2" loading="lazy" decoding="async" /></figure>
       </div>
       <div class="grid-3">
-        <figure class="media-card"><img src={asset('13.gif')} alt="EVA-01 launch 3" loading="eager" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('14.gif')} alt="EVA-01 launch 4" loading="eager" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('15.gif')} alt="EVA-01 launch 5" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('13.gif')} alt="EVA-01 launch 3" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('14.gif')} alt="EVA-01 launch 4" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('15.gif')} alt="EVA-01 launch 5" loading="lazy" decoding="async" /></figure>
       </div>
       <p class="caption">Launch part in the base</p>
       <figure class="media-card">
-        <img src={asset('16.gif')} alt="EVA-01 launch sequence" loading="eager" decoding="async" />
+        <img src={asset('16.gif')} alt="EVA-01 launch sequence" loading="lazy" decoding="async" />
       </figure>
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('17.gif')} alt="City outbreak 1" loading="eager" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('18.gif')} alt="City outbreak 2" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('17.gif')} alt="City outbreak 1" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('18.gif')} alt="City outbreak 2" loading="lazy" decoding="async" /></figure>
       </div>
       <p class="caption">Outbreak in the City</p>
     </section>
 
     <section class="finale">
       <figure class="feature-frame">
-        <img src={asset('19.png')} alt="The End of Evangelion final frame" loading="eager" decoding="async" />
+        <img src={asset('19.png')} alt="The End of Evangelion final frame" loading="lazy" decoding="async" />
       </figure>
       <h2 class="finale-title">THE END OF EVANGELION</h2>
     </section>
@@ -377,14 +377,24 @@ const asset = (name: string) => `${base}/assets/${name}`;
       background: #dc2626;
     }
 
-    /* 4. Preloaded Media & Early Scroll Reveal (always visible once preloaded) */
+    /* 4. Stable Aspect-Ratio Media & Early Scroll Reveal */
     .media-card,
     .feature-frame {
       background: #0c0c0f;
       overflow: hidden;
     }
-    .media-card img,
+    .media-card {
+      aspect-ratio: 16 / 9;
+    }
+    .media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 1;
+    }
     .feature-frame img {
+      display: block;
       opacity: 1;
     }
     .reveal {
@@ -407,20 +417,22 @@ const asset = (name: string) => `${base}/assets/${name}`;
 
   <script is:inline>
     (() => {
-      // --- 1. Dual-Shutter Blast-Door Preloader (min 1.15s cinematic intro + real progress) ---
+      // --- 1. Fast Dual-Shutter Preloader (~1s, gated ONLY on hero 1.jpg 0.44 MB) ---
       const loader = document.getElementById('eva-loader');
       const fill = document.getElementById('loader-fill');
       const pct = document.getElementById('loader-pct');
       const heroSec = document.querySelector('.hero');
+      const heroImg = document.querySelector('.hero img');
       if (loader && fill && pct) {
-        const imgs = Array.from(document.querySelectorAll('img'));
-        const filmEl = document.getElementById('eva-film');
-        const total = imgs.length + (filmEl ? 1 : 0);
-        const t0 = performance.now();
-        const MIN_MS = 1150;
-        let done = 0;
-        let assetsReady = false;
+        const DURATION = 950;
+        const start = performance.now();
+        let heroDone = Boolean(heroImg && heroImg.complete);
         let opened = false;
+
+        if (!heroDone && heroImg) {
+          heroImg.addEventListener('load', () => { heroDone = true; }, { once: true });
+          heroImg.addEventListener('error', () => { heroDone = true; }, { once: true });
+        }
 
         const openShutters = () => {
           if (opened) return;
@@ -432,53 +444,25 @@ const asset = (name: string) => `${base}/assets/${name}`;
             loader.classList.add('is-splitting');
             if (heroSec) heroSec.classList.add('is-revealed');
             setTimeout(() => loader.classList.add('is-gone'), 900);
-          }, 260);
+          }, 220);
         };
 
-        const maybeOpen = () => {
-          if (!assetsReady) return;
-          const wait = Math.max(0, MIN_MS - (performance.now() - t0));
-          setTimeout(openShutters, wait);
-        };
-
-        const update = () => {
-          const ratio = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 100;
-          fill.style.width = `${ratio}%`;
-          pct.textContent = `SYNCING ASSETS ${String(done).padStart(2, '0')}/${String(total).padStart(2, '0')} · ${String(ratio).padStart(3, '0')}%`;
-          if (done >= total) {
-            assetsReady = true;
-            maybeOpen();
+        const step = (now) => {
+          if (opened) return;
+          const elapsed = now - start;
+          const timeFrac = Math.min(1, elapsed / DURATION);
+          const cap = heroDone ? 100 : 92;
+          const val = Math.min(cap, Math.round(timeFrac * 100));
+          fill.style.width = `${val}%`;
+          pct.textContent = `INITIALIZING · ${String(val).padStart(3, '0')}%`;
+          if ((timeFrac >= 1 && heroDone) || elapsed >= 1800) {
+            openShutters();
+            return;
           }
+          requestAnimationFrame(step);
         };
 
-        const markOne = () => {
-          done += 1;
-          update();
-        };
-
-        imgs.forEach((img) => {
-          if (img.complete) {
-            markOne();
-          } else {
-            img.addEventListener('load', markOne, { once: true });
-            img.addEventListener('error', markOne, { once: true });
-          }
-        });
-
-        if (filmEl) {
-          if (filmEl.readyState >= 2) {
-            markOne();
-          } else {
-            filmEl.addEventListener('loadeddata', markOne, { once: true });
-            filmEl.addEventListener('error', markOne, { once: true });
-          }
-        }
-
-        update();
-        setTimeout(() => {
-          assetsReady = true;
-          openShutters();
-        }, 6500);
+        requestAnimationFrame(step);
       }
 
       // --- 2. Video Autoplay, Smooth Unmute Fade & Sticky Mini-Player ---
