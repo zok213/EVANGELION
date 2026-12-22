@@ -6,14 +6,22 @@ const asset = (name: string) => `${base}/assets/${name}`;
 ---
 
 <Layout title="EVANGELION — 超•現實">
-  <!-- NERV / Evangelion Intro Synchronization Loader -->
+  <!-- NERV Dual-Shutter Blast-Door Entry Transition -->
   <div id="eva-loader" class="eva-loader" aria-hidden="true">
-    <div class="loader-scanlines"></div>
+    <div class="shutter shutter-top">
+      <div class="hud-corner hud-tl">SYS.MAGI-01 // ONLINE</div>
+      <div class="hud-corner hud-tr">AT-FIELD: SEALED</div>
+    </div>
+    <div class="shutter shutter-bottom">
+      <div class="hud-corner hud-bl">EVA-01 // SYNC</div>
+      <div class="hud-corner hud-br">TOKYO-3 // 2026</div>
+    </div>
+    <div class="shutter-seam"></div>
     <div class="loader-core">
       <div class="loader-tag">NERV // SYNCHRONIZATION</div>
       <div class="loader-title">《 EVANGELION 超•現實 》</div>
       <div class="loader-bar"><div id="loader-fill" class="loader-fill"></div></div>
-      <div id="loader-pct" class="loader-pct">000%</div>
+      <div id="loader-pct" class="loader-pct">SYNCING ASSETS 00/00 · 000%</div>
     </div>
   </div>
 
@@ -139,53 +147,112 @@ const asset = (name: string) => `${base}/assets/${name}`;
   </main>
 
   <style>
-    /* 1. NERV Intro Synchronization Loader */
+    /* 1. NERV Dual-Shutter Blast-Door Entry Transition */
     .eva-loader {
       position: fixed;
       inset: 0;
       z-index: 120;
       display: grid;
       place-items: center;
-      background: #050507;
-      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s ease;
+      background: transparent;
+      pointer-events: all;
     }
-    .eva-loader.is-done {
-      opacity: 0;
+    .eva-loader.is-gone {
       visibility: hidden;
       pointer-events: none;
     }
-    .loader-scanlines {
+    .shutter {
       position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.025) 0px,
-        rgba(255, 255, 255, 0.025) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      pointer-events: none;
+      left: 0;
+      right: 0;
+      height: 50.2%;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.022) 0px,
+          rgba(255, 255, 255, 0.022) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        #050507;
+      transition: transform 0.82s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
     }
+    .shutter-top {
+      top: 0;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .shutter-bottom {
+      bottom: 0;
+      border-top: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .eva-loader.is-splitting .shutter-top {
+      transform: translateY(-102%);
+    }
+    .eva-loader.is-splitting .shutter-bottom {
+      transform: translateY(102%);
+    }
+    .shutter-seam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      margin-top: -1px;
+      z-index: 3;
+      background: linear-gradient(90deg, transparent, #ef4444, #fecaca, #ef4444, transparent);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.95);
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    .eva-loader.is-ready .shutter-seam {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    .eva-loader.is-splitting .shutter-seam {
+      opacity: 0;
+      transition-delay: 0.12s;
+    }
+    .hud-corner {
+      position: absolute;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      color: rgba(239, 68, 68, 0.58);
+      padding: 1.1rem 1.35rem;
+    }
+    .hud-tl { top: 0; left: 0; }
+    .hud-tr { top: 0; right: 0; }
+    .hud-bl { bottom: 0; left: 0; }
+    .hud-br { bottom: 0; right: 0; }
     .loader-core {
       position: relative;
-      width: min(420px, 84vw);
+      z-index: 4;
+      width: min(440px, 84vw);
       text-align: center;
       padding: 1.5rem;
+      transition: opacity 0.24s ease, transform 0.32s ease;
+    }
+    .eva-loader.is-splitting .loader-core {
+      opacity: 0;
+      transform: scale(1.04);
     }
     .loader-tag {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.68rem;
-      letter-spacing: 0.32em;
+      letter-spacing: 0.34em;
       color: #ef4444;
       margin-bottom: 0.7rem;
-      animation: evaPulse 1.1s ease-in-out infinite;
+      animation: evaPulse 1.05s ease-in-out infinite;
     }
     .loader-title {
       font-size: clamp(1.05rem, 3vw, 1.35rem);
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.15em;
       color: #f4f4f5;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
+      text-shadow: 0 0 18px rgba(239, 68, 68, 0.28);
     }
     .loader-bar {
       width: 100%;
@@ -197,18 +264,26 @@ const asset = (name: string) => `${base}/assets/${name}`;
       width: 0%;
       height: 100%;
       background: linear-gradient(90deg, #991b1b, #ef4444, #fca5a5);
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.9);
       transition: width 0.12s linear;
     }
     .loader-pct {
-      margin-top: 0.6rem;
+      margin-top: 0.65rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.25em;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
       color: #a1a1aa;
     }
+    .hero img {
+      transform: scale(1.06);
+      transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .hero.is-revealed img {
+      transform: scale(1);
+    }
     @keyframes evaPulse {
-      0%, 100% { opacity: 0.55; }
+      0%, 100% { opacity: 0.52; }
       50% { opacity: 1; }
     }
 
@@ -332,30 +407,48 @@ const asset = (name: string) => `${base}/assets/${name}`;
 
   <script is:inline>
     (() => {
-      // --- 1. Real Asset Preloader (waits for ALL images + video metadata) ---
+      // --- 1. Dual-Shutter Blast-Door Preloader (min 1.15s cinematic intro + real progress) ---
       const loader = document.getElementById('eva-loader');
       const fill = document.getElementById('loader-fill');
       const pct = document.getElementById('loader-pct');
+      const heroSec = document.querySelector('.hero');
       if (loader && fill && pct) {
         const imgs = Array.from(document.querySelectorAll('img'));
         const filmEl = document.getElementById('eva-film');
         const total = imgs.length + (filmEl ? 1 : 0);
+        const t0 = performance.now();
+        const MIN_MS = 1150;
         let done = 0;
-        let finished = false;
+        let assetsReady = false;
+        let opened = false;
+
+        const openShutters = () => {
+          if (opened) return;
+          opened = true;
+          fill.style.width = '100%';
+          pct.textContent = 'SYNC COMPLETE · 100%';
+          loader.classList.add('is-ready');
+          setTimeout(() => {
+            loader.classList.add('is-splitting');
+            if (heroSec) heroSec.classList.add('is-revealed');
+            setTimeout(() => loader.classList.add('is-gone'), 900);
+          }, 260);
+        };
+
+        const maybeOpen = () => {
+          if (!assetsReady) return;
+          const wait = Math.max(0, MIN_MS - (performance.now() - t0));
+          setTimeout(openShutters, wait);
+        };
 
         const update = () => {
           const ratio = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 100;
           fill.style.width = `${ratio}%`;
           pct.textContent = `SYNCING ASSETS ${String(done).padStart(2, '0')}/${String(total).padStart(2, '0')} · ${String(ratio).padStart(3, '0')}%`;
-          if (done >= total) closeLoader();
-        };
-
-        const closeLoader = () => {
-          if (finished) return;
-          finished = true;
-          fill.style.width = '100%';
-          pct.textContent = `SYNC COMPLETE · 100%`;
-          setTimeout(() => loader.classList.add('is-done'), 220);
+          if (done >= total) {
+            assetsReady = true;
+            maybeOpen();
+          }
         };
 
         const markOne = () => {
@@ -382,8 +475,10 @@ const asset = (name: string) => `${base}/assets/${name}`;
         }
 
         update();
-        // Safety ceiling so a slow mobile connection never traps the user
-        setTimeout(closeLoader, 6500);
+        setTimeout(() => {
+          assetsReady = true;
+          openShutters();
+        }, 6500);
       }
 
       // --- 2. Video Autoplay, Smooth Unmute Fade & Sticky Mini-Player ---
