@@ -70,17 +70,17 @@ const asset = (name: string) => `${base}/assets/${name}`;
 
     <section class="grid-wrap">
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('3.gif')} alt="Sequence 1" loading="lazy" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('4.gif')} alt="Sequence 2" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('3.gif')} alt="Sequence 1" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('4.gif')} alt="Sequence 2" loading="eager" decoding="async" /></figure>
       </div>
       <div class="grid-3">
-        <figure class="media-card"><img src={asset('5.gif')} alt="Sequence 3" loading="lazy" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('6.gif')} alt="Sequence 4" loading="lazy" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('7.gif')} alt="Sequence 5" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('5.gif')} alt="Sequence 3" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('6.gif')} alt="Sequence 4" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('7.gif')} alt="Sequence 5" loading="eager" decoding="async" /></figure>
       </div>
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('8.gif')} alt="Sequence 6" loading="lazy" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('9.gif')} alt="Sequence 7" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('8.gif')} alt="Sequence 6" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('9.gif')} alt="Sequence 7" loading="eager" decoding="async" /></figure>
       </div>
     </section>
 
@@ -95,7 +95,7 @@ const asset = (name: string) => `${base}/assets/${name}`;
       </blockquote>
       <span class="marker" aria-hidden="true">▼</span>
       <div class="feature-frame">
-        <img src={asset('10.gif')} alt="Rei Ayanami visual" loading="lazy" decoding="async" />
+        <img src={asset('10.gif')} alt="Rei Ayanami visual" loading="eager" decoding="async" />
       </div>
     </section>
 
@@ -111,28 +111,28 @@ const asset = (name: string) => `${base}/assets/${name}`;
 
     <section class="grid-wrap">
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('11.gif')} alt="EVA-01 launch 1" loading="lazy" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('12.gif')} alt="EVA-01 launch 2" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('11.gif')} alt="EVA-01 launch 1" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('12.gif')} alt="EVA-01 launch 2" loading="eager" decoding="async" /></figure>
       </div>
       <div class="grid-3">
-        <figure class="media-card"><img src={asset('13.gif')} alt="EVA-01 launch 3" loading="lazy" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('14.gif')} alt="EVA-01 launch 4" loading="lazy" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('15.gif')} alt="EVA-01 launch 5" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('13.gif')} alt="EVA-01 launch 3" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('14.gif')} alt="EVA-01 launch 4" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('15.gif')} alt="EVA-01 launch 5" loading="eager" decoding="async" /></figure>
       </div>
       <p class="caption">Launch part in the base</p>
       <figure class="media-card">
-        <img src={asset('16.gif')} alt="EVA-01 launch sequence" loading="lazy" decoding="async" />
+        <img src={asset('16.gif')} alt="EVA-01 launch sequence" loading="eager" decoding="async" />
       </figure>
       <div class="grid-2">
-        <figure class="media-card"><img src={asset('17.gif')} alt="City outbreak 1" loading="lazy" decoding="async" /></figure>
-        <figure class="media-card"><img src={asset('18.gif')} alt="City outbreak 2" loading="lazy" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('17.gif')} alt="City outbreak 1" loading="eager" decoding="async" /></figure>
+        <figure class="media-card"><img src={asset('18.gif')} alt="City outbreak 2" loading="eager" decoding="async" /></figure>
       </div>
       <p class="caption">Outbreak in the City</p>
     </section>
 
     <section class="finale">
       <figure class="feature-frame">
-        <img src={asset('19.png')} alt="The End of Evangelion final frame" loading="lazy" decoding="async" />
+        <img src={asset('19.png')} alt="The End of Evangelion final frame" loading="eager" decoding="async" />
       </figure>
       <h2 class="finale-title">THE END OF EVANGELION</h2>
     </section>
@@ -302,86 +302,88 @@ const asset = (name: string) => `${base}/assets/${name}`;
       background: #dc2626;
     }
 
-    /* 4. Cinematic Lazy-Load Shimmer & Scroll Reveal */
+    /* 4. Preloaded Media & Early Scroll Reveal (always visible once preloaded) */
     .media-card,
     .feature-frame {
-      background: linear-gradient(
-        110deg,
-        #0c0c0f 25%,
-        #1f0c0e 45%,
-        #0c0c0f 65%
-      );
-      background-size: 220% 100%;
-      animation: evaShimmer 1.8s linear infinite;
+      background: #0c0c0f;
       overflow: hidden;
-    }
-    .media-card.is-loaded,
-    .feature-frame.is-loaded {
-      background: transparent;
-      animation: none;
-    }
-    @keyframes evaShimmer {
-      from { background-position: 200% 0; }
-      to { background-position: -200% 0; }
     }
     .media-card img,
     .feature-frame img {
-      opacity: 0;
-      transition: opacity 0.65s ease;
-    }
-    .media-card.is-loaded img,
-    .feature-frame.is-loaded img {
       opacity: 1;
     }
     .reveal {
       opacity: 0;
-      transform: translateY(22px) scale(0.985);
+      transform: translateY(18px);
       transition:
-        opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
     .reveal.is-visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
     @media (prefers-reduced-motion: reduce) {
       .eva-loader { display: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .media-card img, .feature-frame img { opacity: 1; }
     }
   </style>
 
   <script is:inline>
     (() => {
-      // --- 1. NERV Intro Loader (max ~1.1s so page feels fast) ---
+      // --- 1. Real Asset Preloader (waits for ALL images + video metadata) ---
       const loader = document.getElementById('eva-loader');
       const fill = document.getElementById('loader-fill');
       const pct = document.getElementById('loader-pct');
       if (loader && fill && pct) {
-        let p = 0;
+        const imgs = Array.from(document.querySelectorAll('img'));
+        const filmEl = document.getElementById('eva-film');
+        const total = imgs.length + (filmEl ? 1 : 0);
+        let done = 0;
         let finished = false;
+
+        const update = () => {
+          const ratio = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 100;
+          fill.style.width = `${ratio}%`;
+          pct.textContent = `SYNCING ASSETS ${String(done).padStart(2, '0')}/${String(total).padStart(2, '0')} · ${String(ratio).padStart(3, '0')}%`;
+          if (done >= total) closeLoader();
+        };
+
         const closeLoader = () => {
           if (finished) return;
           finished = true;
           fill.style.width = '100%';
-          pct.textContent = '100%';
-          setTimeout(() => loader.classList.add('is-done'), 180);
+          pct.textContent = `SYNC COMPLETE · 100%`;
+          setTimeout(() => loader.classList.add('is-done'), 220);
         };
-        const tick = setInterval(() => {
-          if (finished) { clearInterval(tick); return; }
-          p = Math.min(96, p + Math.max(4, Math.floor((100 - p) * 0.22)));
-          fill.style.width = `${p}%`;
-          pct.textContent = `${String(p).padStart(3, '0')}%`;
-        }, 70);
-        const heroImg = document.querySelector('.hero img');
-        if (heroImg && heroImg.complete) {
-          setTimeout(closeLoader, 380);
-        } else if (heroImg) {
-          heroImg.addEventListener('load', () => setTimeout(closeLoader, 240), { once: true });
+
+        const markOne = () => {
+          done += 1;
+          update();
+        };
+
+        imgs.forEach((img) => {
+          if (img.complete) {
+            markOne();
+          } else {
+            img.addEventListener('load', markOne, { once: true });
+            img.addEventListener('error', markOne, { once: true });
+          }
+        });
+
+        if (filmEl) {
+          if (filmEl.readyState >= 2) {
+            markOne();
+          } else {
+            filmEl.addEventListener('loadeddata', markOne, { once: true });
+            filmEl.addEventListener('error', markOne, { once: true });
+          }
         }
-        window.addEventListener('load', closeLoader, { once: true });
-        setTimeout(closeLoader, 1100);
+
+        update();
+        // Safety ceiling so a slow mobile connection never traps the user
+        setTimeout(closeLoader, 6500);
       }
 
       // --- 2. Video Autoplay, Smooth Unmute Fade & Sticky Mini-Player ---
@@ -477,25 +479,13 @@ const asset = (name: string) => `${base}/assets/${name}`;
         }
       }
 
-      // --- 3. Lazy-Load Shimmer Fade-In ---
-      document.querySelectorAll('.media-card, .feature-frame').forEach((card) => {
-        const img = card.querySelector('img');
-        if (!img) { card.classList.add('is-loaded'); return; }
-        if (img.complete && img.naturalWidth > 0) {
-          card.classList.add('is-loaded');
-        } else {
-          img.addEventListener('load', () => card.classList.add('is-loaded'), { once: true });
-          img.addEventListener('error', () => card.classList.add('is-loaded'), { once: true });
-        }
-      });
-
-      // --- 4. Cinematic Scroll Reveal (staggered) ---
+      // --- 3. Early Scroll Reveal (pre-triggers 220px before viewport) ---
       const revealTargets = document.querySelectorAll(
         '.media-card, .feature-frame, .quote, .title-cn, .finale-title'
       );
       revealTargets.forEach((el, idx) => {
         el.classList.add('reveal');
-        el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+        el.style.transitionDelay = `${(idx % 3) * 45}ms`;
       });
       if ('IntersectionObserver' in window) {
         const ro = new IntersectionObserver(
@@ -507,7 +497,7 @@ const asset = (name: string) => `${base}/assets/${name}`;
               }
             });
           },
-          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+          { threshold: 0.01, rootMargin: '220px 0px 220px 0px' }
         );
         revealTargets.forEach((el) => ro.observe(el));
       } else {
