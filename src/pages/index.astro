@@ -167,6 +167,8 @@ const asset = (name: string) => `${base}/assets/${name}`;
       right: 0;
       height: 50.2%;
       background:
+        linear-gradient(rgba(239, 68, 68, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(239, 68, 68, 0.06) 1px, transparent 1px),
         repeating-linear-gradient(
           to bottom,
           rgba(255, 255, 255, 0.022) 0px,
@@ -175,6 +177,7 @@ const asset = (name: string) => `${base}/assets/${name}`;
           transparent 3px
         ),
         #050507;
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
       transition: transform 0.82s cubic-bezier(0.77, 0, 0.175, 1);
       will-change: transform;
     }
@@ -410,24 +413,24 @@ const asset = (name: string) => `${base}/assets/${name}`;
       transform: translateY(0);
     }
     @media (prefers-reduced-motion: reduce) {
-      .eva-loader { display: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 
   <script is:inline>
     (() => {
-      // --- 1. Fast Dual-Shutter Preloader (~1s, gated ONLY on hero 1.jpg 0.44 MB) ---
+      // --- 1. Fast Dual-Shutter Preloader (waits for visible tab, ~1.55s cinematic) ---
       const loader = document.getElementById('eva-loader');
       const fill = document.getElementById('loader-fill');
       const pct = document.getElementById('loader-pct');
       const heroSec = document.querySelector('.hero');
       const heroImg = document.querySelector('.hero img');
       if (loader && fill && pct) {
-        const DURATION = 950;
-        const start = performance.now();
+        const DURATION = 1550;
         let heroDone = Boolean(heroImg && heroImg.complete);
         let opened = false;
+        let started = false;
+        let start = 0;
 
         if (!heroDone && heroImg) {
           heroImg.addEventListener('load', () => { heroDone = true; }, { once: true });
@@ -438,13 +441,19 @@ const asset = (name: string) => `${base}/assets/${name}`;
           if (opened) return;
           opened = true;
           fill.style.width = '100%';
-          pct.textContent = 'SYNC COMPLETE · 100%';
+          pct.textContent = 'SYNCHRONIZATION COMPLETE · 100%';
           loader.classList.add('is-ready');
           setTimeout(() => {
             loader.classList.add('is-splitting');
             if (heroSec) heroSec.classList.add('is-revealed');
             setTimeout(() => loader.classList.add('is-gone'), 900);
-          }, 220);
+          }, 240);
+        };
+
+        const stageLabel = (val) => {
+          if (val < 38) return 'AT-FIELD CALIBRATION';
+          if (val < 78) return 'NEURAL LINK SYNC';
+          return 'FINALIZING SEQUENCE';
         };
 
         const step = (now) => {
@@ -454,15 +463,28 @@ const asset = (name: string) => `${base}/assets/${name}`;
           const cap = heroDone ? 100 : 92;
           const val = Math.min(cap, Math.round(timeFrac * 100));
           fill.style.width = `${val}%`;
-          pct.textContent = `INITIALIZING · ${String(val).padStart(3, '0')}%`;
-          if ((timeFrac >= 1 && heroDone) || elapsed >= 1800) {
+          pct.textContent = `${stageLabel(val)} · ${String(val).padStart(3, '0')}%`;
+          if ((timeFrac >= 1 && heroDone) || elapsed >= 2400) {
             openShutters();
             return;
           }
           requestAnimationFrame(step);
         };
 
-        requestAnimationFrame(step);
+        const begin = () => {
+          if (started) return;
+          started = true;
+          start = performance.now();
+          requestAnimationFrame(step);
+        };
+
+        if (document.visibilityState === 'visible') {
+          begin();
+        } else {
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') begin();
+          }, { once: true });
+        }
       }
 
       // --- 2. Video Autoplay, Smooth Unmute Fade & Sticky Mini-Player ---
