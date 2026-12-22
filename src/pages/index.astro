@@ -6,6 +6,22 @@ const asset = (name: string) => `${base}/assets/${name}`;
 ---
 
 <Layout title="EVANGELION — 超•現實">
+  <!-- NERV / Evangelion Intro Synchronization Loader -->
+  <div id="eva-loader" class="eva-loader" aria-hidden="true">
+    <div class="loader-scanlines"></div>
+    <div class="loader-core">
+      <div class="loader-tag">NERV // SYNCHRONIZATION</div>
+      <div class="loader-title">《 EVANGELION 超•現實 》</div>
+      <div class="loader-bar"><div id="loader-fill" class="loader-fill"></div></div>
+      <div id="loader-pct" class="loader-pct">000%</div>
+    </div>
+  </div>
+
+  <!-- Fixed corner sound toggle -->
+  <button id="sound-toggle" class="sound-btn" type="button" aria-label="Toggle audio">
+    SOUND OFF
+  </button>
+
   <main class="eva-page">
     <section class="hero">
       <img src={asset('1.jpg')} alt="Neon Genesis Evangelion key visual" fetchpriority="high" decoding="async" />
@@ -21,22 +37,22 @@ const asset = (name: string) => `${base}/assets/${name}`;
       <span class="marker" aria-hidden="true">▼</span>
     </section>
 
-    <section class="film-wrap">
-      <video
-        id="eva-film"
-        class="film"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster={asset('1.jpg')}
-      >
-        <source src={asset('eva-film.mp4')} type="video/mp4" />
-      </video>
-      <button id="sound-toggle" class="sound-btn" type="button" aria-label="Toggle audio">
-        SOUND OFF · TAP
-      </button>
+    <section id="film-wrap" class="film-wrap">
+      <div id="film-dock" class="film-dock">
+        <button id="pip-close" class="pip-close" type="button" aria-label="Close mini player">×</button>
+        <video
+          id="eva-film"
+          class="film"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster={asset('1.jpg')}
+        >
+          <source src={asset('eva-film.mp4')} type="video/mp4" />
+        </video>
+      </div>
     </section>
 
     <section class="container">
@@ -123,120 +139,380 @@ const asset = (name: string) => `${base}/assets/${name}`;
   </main>
 
   <style>
+    /* 1. NERV Intro Synchronization Loader */
+    .eva-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      background: #050507;
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s ease;
+    }
+    .eva-loader.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+    .loader-core {
+      position: relative;
+      width: min(420px, 84vw);
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .loader-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.32em;
+      color: #ef4444;
+      margin-bottom: 0.7rem;
+      animation: evaPulse 1.1s ease-in-out infinite;
+    }
+    .loader-title {
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #f4f4f5;
+      margin-bottom: 1.1rem;
+    }
+    .loader-bar {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .loader-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #991b1b, #ef4444, #fca5a5);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
+      transition: width 0.12s linear;
+    }
+    .loader-pct {
+      margin-top: 0.6rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      color: #a1a1aa;
+    }
+    @keyframes evaPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* 2. Fixed Corner Sound Toggle */
+    .sound-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 60;
+      padding: 0.5rem 0.9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #f5f5f5;
+      background: rgba(10, 10, 12, 0.78);
+      border: 1px solid rgba(220, 38, 38, 0.72);
+      border-radius: 2px;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+      transition: background 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+    }
+    .sound-btn:hover {
+      background: rgba(185, 28, 28, 0.9);
+      border-color: #f87171;
+    }
+    .sound-btn.is-on {
+      border-color: rgba(255, 255, 255, 0.35);
+      opacity: 0.72;
+    }
+    .sound-btn.is-on:hover {
+      opacity: 1;
+    }
+
+    /* 3. Film & Sticky Floating Mini-Player on Scroll */
     .film-wrap {
       position: relative;
       background: #000;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+    }
+    .film-dock {
+      position: relative;
+      width: 100%;
+      background: #000;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    .film-dock.is-floating {
+      position: fixed;
+      left: 1.25rem;
+      bottom: 1.25rem;
+      width: min(320px, 46vw);
+      z-index: 55;
+      border: 1px solid rgba(220, 38, 38, 0.7);
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 18px 52px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      animation: dockIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes dockIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .film {
       display: block;
       width: 100%;
       cursor: pointer;
     }
-    .sound-btn {
+    .pip-close {
+      display: none;
       position: absolute;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      z-index: 5;
-      padding: 0.45rem 0.85rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: #f5f5f5;
-      background: rgba(10, 10, 12, 0.68);
+      top: 0.35rem;
+      right: 0.35rem;
+      z-index: 2;
+      width: 22px;
+      height: 22px;
+      line-height: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #f4f4f5;
+      background: rgba(10, 10, 12, 0.76);
       border: 1px solid rgba(220, 38, 38, 0.65);
       border-radius: 2px;
-      backdrop-filter: blur(6px);
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
+      padding: 0;
     }
-    .sound-btn:hover {
-      background: rgba(185, 28, 28, 0.85);
-      border-color: #f87171;
+    .film-dock.is-floating .pip-close {
+      display: block;
     }
-    .sound-btn.is-on {
-      border-color: rgba(255, 255, 255, 0.4);
-      opacity: 0.65;
+    .pip-close:hover {
+      background: #dc2626;
     }
-    .sound-btn.is-on:hover {
+
+    /* 4. Cinematic Lazy-Load Shimmer & Scroll Reveal */
+    .media-card,
+    .feature-frame {
+      background: linear-gradient(
+        110deg,
+        #0c0c0f 25%,
+        #1f0c0e 45%,
+        #0c0c0f 65%
+      );
+      background-size: 220% 100%;
+      animation: evaShimmer 1.8s linear infinite;
+      overflow: hidden;
+    }
+    .media-card.is-loaded,
+    .feature-frame.is-loaded {
+      background: transparent;
+      animation: none;
+    }
+    @keyframes evaShimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+    .media-card img,
+    .feature-frame img {
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+    .media-card.is-loaded img,
+    .feature-frame.is-loaded img {
       opacity: 1;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition:
+        opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .eva-loader { display: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .media-card img, .feature-frame img { opacity: 1; }
     }
   </style>
 
   <script is:inline>
     (() => {
-      const video = document.getElementById('eva-film');
-      const btn = document.getElementById('sound-toggle');
-      if (!video || !btn) return;
-
-      const TARGET_VOL = 0.85;
-      const syncLabel = () => {
-        const on = !video.muted && video.volume > 0;
-        btn.textContent = on ? 'SOUND ON' : 'SOUND OFF · TAP';
-        btn.classList.toggle('is-on', on);
-      };
-
-      const fadeInAudio = () => {
-        video.muted = false;
-        video.volume = 0;
-        const step = () => {
-          if (video.muted) return;
-          video.volume = Math.min(TARGET_VOL, video.volume + 0.05);
-          if (video.volume < TARGET_VOL) {
-            setTimeout(step, 35);
-          }
-          syncLabel();
+      // --- 1. NERV Intro Loader (max ~1.1s so page feels fast) ---
+      const loader = document.getElementById('eva-loader');
+      const fill = document.getElementById('loader-fill');
+      const pct = document.getElementById('loader-pct');
+      if (loader && fill && pct) {
+        let p = 0;
+        let finished = false;
+        const closeLoader = () => {
+          if (finished) return;
+          finished = true;
+          fill.style.width = '100%';
+          pct.textContent = '100%';
+          setTimeout(() => loader.classList.add('is-done'), 180);
         };
-        step();
-      };
-
-      const tryPlay = () => {
-        video.muted = false;
-        video.volume = TARGET_VOL;
-        video.play().then(syncLabel).catch(() => {
-          video.muted = true;
-          video.play().catch(() => {});
-          syncLabel();
-        });
-      };
-
-      // Start immediately & keep playing when visible
-      tryPlay();
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(
-          (entries) => {
-            if (entries.some((e) => e.isIntersecting) && video.paused) {
-              video.play().catch(() => {});
-            }
-          },
-          { threshold: 0.15 }
-        ).observe(video);
+        const tick = setInterval(() => {
+          if (finished) { clearInterval(tick); return; }
+          p = Math.min(96, p + Math.max(4, Math.floor((100 - p) * 0.22)));
+          fill.style.width = `${p}%`;
+          pct.textContent = `${String(p).padStart(3, '0')}%`;
+        }, 70);
+        const heroImg = document.querySelector('.hero img');
+        if (heroImg && heroImg.complete) {
+          setTimeout(closeLoader, 380);
+        } else if (heroImg) {
+          heroImg.addEventListener('load', () => setTimeout(closeLoader, 240), { once: true });
+        }
+        window.addEventListener('load', closeLoader, { once: true });
+        setTimeout(closeLoader, 1100);
       }
 
-      // Smoothly unmute on first user interaction if browser blocked autoplay-with-sound
-      const unlockAudio = () => {
-        if (video.muted) {
-          fadeInAudio();
-          video.play().catch(() => {});
-        }
-        window.removeEventListener('pointerdown', unlockAudio);
-        window.removeEventListener('keydown', unlockAudio);
-      };
-      window.addEventListener('pointerdown', unlockAudio, { once: true });
-      window.addEventListener('keydown', unlockAudio, { once: true });
+      // --- 2. Video Autoplay, Smooth Unmute Fade & Sticky Mini-Player ---
+      const wrap = document.getElementById('film-wrap');
+      const dock = document.getElementById('film-dock');
+      const closeBtn = document.getElementById('pip-close');
+      const video = document.getElementById('eva-film');
+      const btn = document.getElementById('sound-toggle');
 
-      const toggleSound = (e) => {
-        e.stopPropagation();
-        if (video.muted) {
-          fadeInAudio();
-          video.play().catch(() => {});
-        } else {
-          video.muted = true;
-          syncLabel();
+      if (video && btn) {
+        const TARGET_VOL = 0.85;
+        let pipDismissed = false;
+
+        const syncLabel = () => {
+          const on = !video.muted && video.volume > 0;
+          btn.textContent = on ? 'SOUND ON' : 'SOUND OFF';
+          btn.classList.toggle('is-on', on);
+        };
+
+        const fadeInAudio = () => {
+          video.muted = false;
+          video.volume = 0;
+          const step = () => {
+            if (video.muted) return;
+            video.volume = Math.min(TARGET_VOL, video.volume + 0.05);
+            if (video.volume < TARGET_VOL) setTimeout(step, 35);
+            syncLabel();
+          };
+          step();
+        };
+
+        const tryPlay = () => {
+          video.muted = false;
+          video.volume = TARGET_VOL;
+          video.play().then(syncLabel).catch(() => {
+            video.muted = true;
+            video.play().catch(() => {});
+            syncLabel();
+          });
+        };
+
+        tryPlay();
+
+        const unlockAudio = () => {
+          if (video.muted) {
+            fadeInAudio();
+            video.play().catch(() => {});
+          }
+          window.removeEventListener('pointerdown', unlockAudio);
+          window.removeEventListener('keydown', unlockAudio);
+        };
+        window.addEventListener('pointerdown', unlockAudio, { once: true });
+        window.addEventListener('keydown', unlockAudio, { once: true });
+
+        const toggleSound = (e) => {
+          e.stopPropagation();
+          if (video.muted) {
+            fadeInAudio();
+            video.play().catch(() => {});
+          } else {
+            video.muted = true;
+            syncLabel();
+          }
+        };
+        btn.addEventListener('click', toggleSound);
+        video.addEventListener('click', toggleSound);
+
+        if (wrap && dock && 'IntersectionObserver' in window) {
+          new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              if (entry.isIntersecting) {
+                dock.classList.remove('is-floating');
+                wrap.style.minHeight = '';
+                pipDismissed = false;
+                if (video.paused) video.play().catch(() => {});
+              } else if (!pipDismissed && entry.boundingClientRect.bottom < 0) {
+                wrap.style.minHeight = `${wrap.offsetHeight}px`;
+                dock.classList.add('is-floating');
+              }
+            },
+            { threshold: 0.05 }
+          ).observe(wrap);
         }
-      };
-      btn.addEventListener('click', toggleSound);
-      video.addEventListener('click', toggleSound);
+
+        if (closeBtn && dock && wrap) {
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            pipDismissed = true;
+            dock.classList.remove('is-floating');
+            wrap.style.minHeight = '';
+          });
+        }
+      }
+
+      // --- 3. Lazy-Load Shimmer Fade-In ---
+      document.querySelectorAll('.media-card, .feature-frame').forEach((card) => {
+        const img = card.querySelector('img');
+        if (!img) { card.classList.add('is-loaded'); return; }
+        if (img.complete && img.naturalWidth > 0) {
+          card.classList.add('is-loaded');
+        } else {
+          img.addEventListener('load', () => card.classList.add('is-loaded'), { once: true });
+          img.addEventListener('error', () => card.classList.add('is-loaded'), { once: true });
+        }
+      });
+
+      // --- 4. Cinematic Scroll Reveal (staggered) ---
+      const revealTargets = document.querySelectorAll(
+        '.media-card, .feature-frame, .quote, .title-cn, .finale-title'
+      );
+      revealTargets.forEach((el, idx) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+      });
+      if ('IntersectionObserver' in window) {
+        const ro = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                ro.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealTargets.forEach((el) => ro.observe(el));
+      } else {
+        revealTargets.forEach((el) => el.classList.add('is-visible'));
+      }
     })();
   </script>
 </Layout>
